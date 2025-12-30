@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Infinite Wiki</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kosugi&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-color: #fcfaf5;
+        --text-color: #1a1a1a;
+        --accent-color: #3333ff;
+        --faint-color: #888888;
+        --border-color: #e0ddd7;
+      }
+
+      @keyframes blink {
+        from, to { opacity: 1 }
+        50% { opacity: 0; }
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      body {
+        background-color: var(--bg-color);
+        /* Subtle dot grid pattern */
+        background-image: radial-gradient(#dcd9d2 0.5px, transparent 0.5px);
+        background-size: 20px 20px;
+        color: var(--text-color);
+        font-family: 'Kosugi', sans-serif;
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      #root {
+        max-width: 75ch;
+        margin: 0 auto;
+        padding: 2rem 2rem 4rem 2rem;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      h1, h2, h3 {
+        font-weight: normal;
+        margin: 0;
+      }
+
+      button {
+        background: none;
+        border: none;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .interactive-word {
+        color: var(--text-color);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        display: inline-block;
+      }
+
+      .interactive-word:hover {
+        color: var(--accent-color);
+        border-bottom: 1px solid var(--accent-color);
+        background-color: rgba(51, 51, 255, 0.05);
+      }
+
+      .ascii-art {
+        font-family: 'Space Mono', monospace;
+        text-align: center;
+        white-space: pre;
+        color: var(--faint-color);
+        margin: 2.5rem 0;
+        line-height: 1;
+        font-size: 0.75em;
+        padding: 1rem;
+        border: 1px solid var(--border-color);
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 4px;
+        overflow-x: auto;
+      }
+
+      .blinking-cursor {
+        display: inline-block;
+        width: 0.5em;
+        height: 1em;
+        background-color: var(--accent-color);
+        margin-left: 2px;
+        vertical-align: middle;
+        animation: blink 1s step-end infinite;
+      }
+      
+      .search-container {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        margin-bottom: 4rem;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 0.5rem;
+      }
+
+      .search-form {
+        flex-grow: 1;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 0.5rem 0;
+        font: inherit;
+        color: inherit;
+        border: none;
+        background-color: transparent;
+        outline: none;
+      }
+      
+      .search-input::placeholder {
+        color: var(--faint-color);
+        opacity: 0.5;
+      }
+      
+      .random-button {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--faint-color);
+      }
+      
+      .random-button:hover {
+        color: var(--accent-color);
+      }
+
+      .related-section {
+        margin-top: 4rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border-color);
+        animation: fadeIn 0.8s ease-out;
+      }
+
+      .related-title {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--faint-color);
+        margin-bottom: 1rem;
+      }
+
+      .related-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      .related-link {
+        font-size: 1.1rem;
+        color: var(--accent-color);
+        text-decoration: none;
+      }
+
+      .related-link:hover {
+        text-decoration: underline;
+      }
+
+      .main-content {
+        animation: fadeIn 0.4s ease-out;
+      }
+
+      @media (max-width: 600px) {
+        body { padding: 1rem 1rem 2rem 1rem; }
+        .search-container { margin-bottom: 2rem; }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.1.0/",
+    "react": "https://esm.sh/react@^19.1.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.0/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.7.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
